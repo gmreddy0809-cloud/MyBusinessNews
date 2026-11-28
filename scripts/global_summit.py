@@ -24,8 +24,11 @@ QUERIES = (
     '("Bharat Future City" OR "Future City") (summit OR investors OR MoU OR expo) when:30d',
     '(Telangana OR Hyderabad) ("global summit" OR "summit 2026") (investments OR agreements OR policy) when:30d',
     '("Raksha Expo" OR "Startup Arena" OR "IndiaJoy") ("Telangana" OR "Global Summit") when:30d',
+    '("Telangana Rising" OR "Invest Telangana") (MoU OR investment OR partnership OR projects OR agreements) when:30d',
+    '("తెలంగాణ రైజింగ్" OR "తెలంగాణ గ్లోబల్") (పెట్టుబడులు OR ఒప్పందాలు OR కంపెనీలు OR సమ్మిట్) when:30d',
+    '("Future City" OR "Telangana Rising") (delegates OR minister OR sessions OR keynote) when:30d',
 )
-EVENT = re.compile(r'(?i)telangana.{0,35}(global summit|rising|investment summit)|invest telangana|global summit.{0,35}telangana|భారత్ ఫ్యూచర్ సిటీ|ఇన్వెస్ట్ తెలంగాణ|తెలంగాణ.{0,20}(గ్లోబల్.?సమ్మిట్|రైజింగ్)|గ్లోబల్.?సమ్మిట్.{0,20}తెలంగాణ|bharat future city|raksha expo|startup arena')
+EVENT = re.compile(r'(?i)telangana.{0,35}(global summit|rising|investment summit)|invest telangana|global summit.{0,35}telangana|భారత్ ఫ్యూచర్ సిటీ|ఇన్వెస్ట్ తెలంగాణ|తెలంగాణ రైజింగ్|తెలంగాణ.{0,20}(గ్లోబల్.?సమ్మిట్|రైజింగ్)|గ్లోబల్.?సమ్మిట్.{0,20}తెలంగాణ|bharat future city|raksha expo|startup arena')
 CONTEXT = re.compile(r'(?i)summit|2026|invest|investment|mou|agreement|pledge|expo|industry|policy|భారత్ ఫ్యూచర్|సమ్మిట్|పెట్టుబడ|ఒప్పంద|పారిశ్రామిక')
 BUSINESS = re.compile(r'(?i)invest|funding|capital|mou|agreement|deal|contract|startup|industrial|industry|manufactur|business|policy|company|companies|corporate|pharma|aerospace|defence|data cent|technology|employment|job creation|gdp|expansion|project|expo|పెట్టుబడ|ఒప్పంద|కంపెనీ|సంస్థ|పరిశ్రమ|పారిశ్రామిక|ఉద్యోగ|విస్తరణ|ప్రాజెక్టు|నిధులు')
 YEAR_2025 = re.compile(r'(?i)(global summit|rising summit).{0,15}2025|2025.{0,15}(global summit|rising summit)')
