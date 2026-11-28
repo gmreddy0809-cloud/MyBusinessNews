@@ -1,0 +1,89 @@
+name: Summit live coverage (Dec 7-9)
+on:
+  workflow_dispatch:
+  schedule:
+    # December 7-9 IST spans December 6 18:30 through December 9 18:29 UTC.
+    # Runs outside the window are immediately skipped by the IST check below.
+    - cron: '*/10 * 6-9 12 *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: mybusinessnews-pages
+  cancel-in-progress: false
+jobs:
+  summit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check summit event dates in IST
+        id: dates
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          import os
+          now=datetime.now(timezone.utc)+timedelta(hours=5,minutes=30)
+          active=now.year==2026 and now.month==12 and now.day in (7,8,9)
+          if os.environ.get('EVENT')=='workflow_dispatch':
+              active=True
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('active='+str(active).lower()+'\n')
+          print('Summit fast refresh:',active,'IST:',now.isoformat())
+          PY
+      - uses: actions/checkout@v4
+        if: steps.dates.outputs.active == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.dates.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+      - name: Refresh summit links only
+        if: steps.dates.outputs.active == 'true'
+        run: python -u scripts/summit_refresh.py
+      - name: Publish updated index safely
+        if: steps.dates.outputs.active == 'true'
+        run: |
+          cp data/news.json "$RUNNER_TEMP/summit-index.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/merge_news_index.py data/news.json "$RUNNER_TEMP/summit-index.json"
+            cp "$RUNNER_TEMP/summit-index.json" data/news.json
+            git add data/news.json
+            if git diff --cached --quiet; then
+              echo "No new summit stories"
+              break
+            fi
+            git commit -m "chore: refresh Telangana summit news"
+            if git push origin HEAD:main; then
+              echo "Summit news committed"
+              break
+            fi
+            echo "Push conflict, retrying $attempt/3"
+          done
+      - name: Prepare static site
+        if: steps.dates.outputs.active == 'true'
+        run: |
+          mkdir -p public/data
+          cp index.html public/
+          cp data/news.json public/data/news.json
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+        if: steps.dates.outputs.active == 'true'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.dates.outputs.active == 'true'
+        with:
+          path: public
+      - name: Wait briefly for artifact indexing
+        if: steps.dates.outputs.active == 'true'
+        run: sleep 18
+      - uses: actions/deploy-pages@v4
+        if: steps.dates.outputs.active == 'true'
+        id: deploy
