@@ -7,6 +7,9 @@ replace a newer news.json snapshot or silently remove saved headlines.
 import json
 import sys
 from datetime import datetime,timezone,timedelta
+
+SUMMIT_ID='invest-telangana-global-summit-2026'
+SUMMIT_END=datetime(2026,12,12,18,29,59,tzinfo=timezone.utc)  # Dec 12, 23:59:59 IST
 from pathlib import Path
 
 def dt(value):
@@ -34,7 +37,7 @@ def merge(current,candidate):
         else:
             winner,loser=dict(old_item),item
         winner_had_realty=bool(winner.get("real_estate_kind"))
-        for key in ("title_te","snippet_te","snippet_en","summary","snippet_basis","reader_finance","regional_business","listed_company","real_estate_kind"):
+        for key in ("title_te","snippet_te","snippet_en","summary","snippet_basis","reader_finance","regional_business","listed_company","real_estate_kind","summit_event"):
             if not winner.get(key) and loser.get(key):
                 winner[key]=loser[key]
         # Specialist news desks must survive collisions with broad general
@@ -52,7 +55,13 @@ def merge(current,candidate):
     latest=candidate if dt(candidate.get("generated_at"))>=dt(current.get("generated_at")) else current
     result=dict(latest)
     cutoff=datetime.now(timezone.utc)-timedelta(days=7)
-    result["articles"]=sorted((item for item in by_url.values() if dt(item.get("seen"))>=cutoff),key=lambda item:dt(item.get("seen")),reverse=True)[:16000]
+    now=datetime.now(timezone.utc)
+    summit=[item for item in by_url.values()
+            if item.get("summit_event")==SUMMIT_ID and now<=SUMMIT_END]
+    regular=[item for item in by_url.values()
+             if dt(item.get("seen"))>=cutoff and item.get("summit_event")!=SUMMIT_ID]
+    result["articles"]=sorted(summit+sorted(regular,key=lambda item:dt(item.get("seen")),reverse=True)[:16000],
+                              key=lambda item:dt(item.get("seen")),reverse=True)
     result["generated_at"]=max(
         (current.get("generated_at"),candidate.get("generated_at")),
         key=dt
