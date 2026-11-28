@@ -16,14 +16,14 @@ from rss_sources import cleanup, feed_date
 
 RSS = "https://news.google.com/rss/search"
 QUERIES = (
-    '"Invest Telangana Global Summit" when:7d',
-    '"Telangana Rising" "summit" when:7d',
-    '"Telangana Global Summit" when:7d',
-    '"తెలంగాణ" "గ్లోబల్ సమ్మిట్" when:7d',
-    '"ఇన్వెస్ట్ తెలంగాణ" when:7d',
-    '("Bharat Future City" OR "Future City") (summit OR investors OR MoU OR expo) when:7d',
-    '(Telangana OR Hyderabad) ("global summit" OR "summit 2026") (investments OR agreements OR policy) when:7d',
-    '("Raksha Expo" OR "Startup Arena" OR "IndiaJoy") ("Telangana" OR "Global Summit") when:7d',
+    '"Invest Telangana Global Summit" when:30d',
+    '"Telangana Rising" "summit" when:30d',
+    '"Telangana Global Summit" when:30d',
+    '"తెలంగాణ" "గ్లోబల్ సమ్మిట్" when:30d',
+    '"ఇన్వెస్ట్ తెలంగాణ" when:30d',
+    '("Bharat Future City" OR "Future City") (summit OR investors OR MoU OR expo) when:30d',
+    '(Telangana OR Hyderabad) ("global summit" OR "summit 2026") (investments OR agreements OR policy) when:30d',
+    '("Raksha Expo" OR "Startup Arena" OR "IndiaJoy") ("Telangana" OR "Global Summit") when:30d',
 )
 EVENT = re.compile(r'(?i)telangana.{0,35}(global summit|rising|investment summit)|invest telangana|global summit.{0,35}telangana|భారత్ ఫ్యూచర్ సిటీ|ఇన్వెస్ట్ తెలంగాణ|తెలంగాణ.{0,20}(గ్లోబల్.?సమ్మిట్|రైజింగ్)|గ్లోబల్.?సమ్మిట్.{0,20}తెలంగాణ|bharat future city|raksha expo|startup arena')
 CONTEXT = re.compile(r'(?i)summit|2026|invest|investment|mou|agreement|pledge|expo|industry|policy|భారత్ ఫ్యూచర్|సమ్మిట్|పెట్టుబడ|ఒప్పంద|పారిశ్రామిక')
@@ -50,7 +50,7 @@ def parse_feed(xml, now=None):
         parsed=urlparse(link)
         if parsed.scheme!="https" or parsed.hostname!="news.google.com":continue
         stamp=feed_date(node.findtext("pubDate"))
-        if not stamp or stamp < now-timedelta(days=7) or stamp > now+timedelta(hours=2):continue
+        if not stamp or stamp < datetime(2026,11,1,tzinfo=timezone.utc) or stamp > now+timedelta(hours=2):continue
         commercial=bool(BUSINESS.search(title))
         desk="regional-business" if commercial else "regional-general"
         rows.append({
