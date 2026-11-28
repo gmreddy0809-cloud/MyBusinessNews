@@ -30,6 +30,7 @@ from desk_coverage import from_telugu_publisher, pf_match
 DEST=Path(__file__).resolve().parents[1]/"data"/"news.json"
 ARCHIVE_DAYS=7
 SUMMIT_ID="invest-telangana-global-summit-2026"
+SUMMIT_END=datetime(2026,12,12,18,29,59,tzinfo=timezone.utc)  # Dec 12, 23:59:59 IST
 AVI_START=datetime(2026,11,18,18,30,tzinfo=timezone.utc)
 MAX_ARTICLES=16000
 
@@ -212,11 +213,11 @@ def main():
     now=datetime.now(timezone.utc)
     rows=[v for v in by_url.values() if (
         stamp(v.get("seen"))>=now-timedelta(days=ARCHIVE_DAYS)
-        or v.get("summit_event")==SUMMIT_ID
+        or (v.get("summit_event")==SUMMIT_ID and now<=SUMMIT_END)
     ) and (v.get("desk")!="avi-ivi" or stamp(v.get("seen"))>=AVI_START)]
     rows.sort(key=lambda v:stamp(v.get("seen")),reverse=True)
     # The summit archive is exempt from normal 7-day/desk/overall caps.
-    summit_rows=[v for v in rows if v.get("summit_event")==SUMMIT_ID]
+    summit_rows=[v for v in rows if v.get("summit_event")==SUMMIT_ID and now<=SUMMIT_END]
     rows=[v for v in rows if v.get("summit_event")!=SUMMIT_ID]
     # Preserve quotas so a large national feed cannot displace local or PF news.
     quotas={"business":12000,"personal-finance":12000,"india-general":12000,"world-general":12000,"regional-business":2000,
