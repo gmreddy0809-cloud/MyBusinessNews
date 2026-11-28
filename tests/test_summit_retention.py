@@ -18,7 +18,11 @@ class SummitRetentionTests(unittest.TestCase):
         recent=datetime.now(timezone.utc).isoformat()
         old={"generated_at":recent,"articles":[article("https://example.com/a",recent,True)]}
         incoming={"generated_at":recent,"articles":[article("https://example.com/a",recent,False)]}
-        self.assertEqual(merge(old,incoming)["articles"][0]["summit_event"],SUMMIT_ID)
+        result=merge(old,incoming)["articles"]
+        if datetime.now(timezone.utc)<=SUMMIT_END:
+            self.assertEqual(result[0]["summit_event"],SUMMIT_ID)
+        else:
+            self.assertEqual(result,[])
 
     def test_non_summit_old_article_expires(self):
         old_stamp=(datetime.now(timezone.utc)-timedelta(days=8)).isoformat()
