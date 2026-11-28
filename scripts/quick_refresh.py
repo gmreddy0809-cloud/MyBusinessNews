@@ -29,6 +29,7 @@ from desk_coverage import from_telugu_publisher, pf_match
 
 DEST=Path(__file__).resolve().parents[1]/"data"/"news.json"
 ARCHIVE_DAYS=7
+SUMMIT_ID="invest-telangana-global-summit-2026"
 AVI_START=datetime(2026,11,18,18,30,tzinfo=timezone.utc)
 MAX_ARTICLES=16000
 
@@ -152,6 +153,7 @@ def main():
         "reclassified_prior":recovered_archive,
         "method":"strict-commercial-titles-from-AP-TG-regional-discovery"
     }
+    # Preserve the summit tag even when a general-source collector finds the same URL.
     new_count=0
     for name,rows in updates.items():
         for entry in rows:
@@ -162,6 +164,8 @@ def main():
             if name=="official" and pf_match(entry["title"]):
                 entry["reader_finance"]=True
             prior=by_url.get(url)
+            if prior and prior.get("summit_event") and not entry.get("summit_event"):
+                entry["summit_event"]=prior["summit_event"]
             # Retain a verified local real-estate classification when the same
             # Google News URL is rediscovered by another general/business desk.
             if prior and prior.get("real_estate_kind") and not entry.get("real_estate_kind"):
@@ -184,7 +188,7 @@ def main():
                 if entry.get("time_basis")!="feed" and prior.get("time_basis")=="feed":
                     entry["seen"]=prior.get("seen") or entry.get("seen")
                     entry["time_basis"]="feed"
-                for key in ("title_te","snippet_te","snippet_en","snippet_basis","summary","regional_business","reader_finance","listed_company","real_estate_kind"):
+                for key in ("title_te","snippet_te","snippet_en","snippet_basis","summary","regional_business","reader_finance","listed_company","real_estate_kind","summit_event"):
                     if not entry.get(key) and prior.get(key):entry[key]=prior[key]
             if not prior or stamp(entry.get("seen"))>=stamp(prior.get("seen")):
                 if not prior:new_count+=1
@@ -208,8 +212,12 @@ def main():
     now=datetime.now(timezone.utc)
     rows=[v for v in by_url.values() if (
         stamp(v.get("seen"))>=now-timedelta(days=ARCHIVE_DAYS)
+        or v.get("summit_event")==SUMMIT_ID
     ) and (v.get("desk")!="avi-ivi" or stamp(v.get("seen"))>=AVI_START)]
     rows.sort(key=lambda v:stamp(v.get("seen")),reverse=True)
+    # The summit archive is exempt from normal 7-day/desk/overall caps.
+    summit_rows=[v for v in rows if v.get("summit_event")==SUMMIT_ID]
+    rows=[v for v in rows if v.get("summit_event")!=SUMMIT_ID]
     # Preserve quotas so a large national feed cannot displace local or PF news.
     quotas={"business":12000,"personal-finance":12000,"india-general":12000,"world-general":12000,"regional-business":2000,
             "regional-general":12000,"avi-ivi":12000,"english-magazines":12000,
@@ -233,7 +241,7 @@ def main():
     payload=dict(old)
     payload.update({
         "generated_at":now.isoformat() if any_success else old.get("generated_at"),
-        "articles":kept if any_success else previous,
+        "articles":sorted(summit_rows+kept,key=lambda v:stamp(v.get("seen")),reverse=True) if any_success else previous,
         "source_status":source_status,
     })
     if not any_success:
