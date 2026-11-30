@@ -1309,7 +1309,7 @@ function scienceFutureFiltered(item){
  if(state.scienceTopic!=='all'&&item.sector!==state.scienceTopic)return false;
  const area=state.scienceArea;
  if(area==='all')return true;
- if(area==='telugu')return ['hyderabad','telangana','andhra-pradesh','india'].includes(item.region);
+ if(area==='telugu')return ['hyderabad','telangana','andhra-pradesh'].includes(item.region);
  if(area==='india')return ['india','hyderabad','telangana','andhra-pradesh'].includes(item.region);
  return item.region===area;
 }
