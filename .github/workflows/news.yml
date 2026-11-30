@@ -57,7 +57,7 @@ jobs:
           print('Publishable headline count:',count)
           print('Last successful news data time:',obj.get('generated_at'))
           PY
-      - name: Summarize regional, PF, Realty and Reuters feed health
+      - name: Summarize regional, PF, Realty, Science and Reuters feed health
         run: |
           python - <<'PY'
           import json,os
@@ -79,10 +79,11 @@ jobs:
               '- Telugu translated headlines: '+str(sum(bool(r.get('title_te')) for r in rows))+' / '+str(len(rows)),
               '- Telugu summary snippets: '+str(sum(bool(r.get('snippet_te')) for r in rows))+' / '+str(len(rows)),
               '- Successful desks in latest run: '+str(len((status.get('quick_refresh') or {}).get('successful_desks') or [])),
+              '- Science & Future desk links: '+str(desks['science-future']),
               '### Collector results',
           ]
           for key in ('regional_discovery','hyderabad_business_discovery','regional_business_recovery',
-                      'hyderabad_real_estate_discovery','hyderabad_mail_rss','personal_finance_discovery','reuters_discovery'):
+                      'hyderabad_real_estate_discovery','hyderabad_mail_rss','personal_finance_discovery','science_future','reuters_discovery'):
               v=status.get(key) or {}
               digest.append('- '+key+': '+str(v.get('accepted',v.get('newly_collected','not reported')))
                             +' matches, '+str(len(v.get('warnings') or []))+' warnings')
