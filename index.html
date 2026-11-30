@@ -1311,6 +1311,7 @@ function scienceFutureFiltered(item){
  if(area==='all')return true;
  if(area==='telugu')return ['hyderabad','telangana','andhra-pradesh'].includes(item.region);
  if(area==='india')return ['india','hyderabad','telangana','andhra-pradesh'].includes(item.region);
+ if(area==='telangana')return ['telangana','hyderabad'].includes(item.region);
  return item.region===area;
 }
 function setupScienceFutureHub(){
