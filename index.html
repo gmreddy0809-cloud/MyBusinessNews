@@ -610,6 +610,32 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
 .realty-source-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
 .realty-source-links>a{font-size:10px;background:var(--background);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
 .realty-source-note{font-size:10px;color:var(--muted);margin:10px 0 0}
+
+/* Science & Future specialist desk */
+body.science-future-open #scienceFutureHub{display:block}
+body.science-future-open .desk-pulse,body.science-future-open .sector-quickbar,body.science-future-open .source-hub{display:none!important}
+body.science-future-open .feed-kicker{color:#176c80}
+body.science-future-open .feed-header{background:linear-gradient(110deg,#eaf8fa,#fff 52%,#f0f5ff)}
+body.science-future-open .feed-header h2{color:#174a62}
+body.science-future-open #sectorSelect{display:none}
+.science-future-hub{display:none;padding:22px 25px 18px;border-top:1px solid #dcecf0;background:linear-gradient(140deg,#f0fbfc,#fff 48%,#f2f5ff)}
+.science-heading{display:flex;gap:15px;align-items:center;margin-bottom:18px}.science-icon{width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:28px;border-radius:17px;background:linear-gradient(135deg,#167e91,#5d68c7);color:white}
+.science-eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:900;color:#327d91;margin-bottom:4px}
+.science-heading h3{font-family:Manrope,sans-serif;font-size:23px;letter-spacing:-.7px;color:#19465d;margin:0 0 6px}
+.science-heading p{font-size:12px;line-height:1.65;color:#6f8294;margin:0;max-width:800px}
+.science-filter-group{margin:15px 0}.science-filter-group>strong{display:block;font-size:9px;color:#387b8c;letter-spacing:1.4px;font-weight:900;margin-bottom:10px}
+.science-topic-chips,.science-area-chips{display:flex;gap:8px;flex-wrap:wrap}
+.science-topic-chip,.science-area-chip{border:1px solid #d6e8ed;border-radius:999px;background:#fff;color:#4c7180;padding:9px 13px;font-size:11px;font-weight:750;cursor:pointer}
+.science-topic-chip.active{background:linear-gradient(105deg,#197e91,#5b68bd);border-color:transparent;color:white}.science-area-chip.active{background:#e6f2ff;border-color:#9bc4e9;color:#245f96}
+.science-live-search{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#fff;border:1px solid #dceaf0;border-radius:11px}
+.science-live-search strong{display:block;font-size:10px;letter-spacing:1px;color:#426d82}.science-live-search span{display:block;color:#8192a2;font-size:10.5px;margin-top:4px}
+.science-live-search button{border:0;border-radius:8px;padding:10px 13px;background:linear-gradient(110deg,#176e8b,#5a62b8);color:white;font-size:10.5px;font-weight:850;white-space:nowrap}
+.science-editorial-note{margin-top:14px;padding:12px 14px;border-left:3px solid #5b9bb0;border-radius:8px;background:#eaf5f8;color:#617b8a;font-size:10.5px;line-height:1.65}
+.region-tab[data-region="science-future"]{background:linear-gradient(110deg,#e6f7f8,#edf0ff);border-color:#c4e1e9;color:#236a80;font-weight:850}
+.region-tab[data-region="science-future"].active{background:linear-gradient(105deg,#167c91,#5d65b8)!important;border-color:transparent;color:#fff!important}
+.dark .science-future-hub{background:linear-gradient(140deg,#1a3447,#202b49);border-color:#38546a}.dark .science-heading h3{color:#e4f4fb}.dark .science-heading p{color:#b4c8d7}
+.dark .science-topic-chip,.dark .science-area-chip,.dark .science-live-search{background:#23384e;border-color:#405c72;color:#d5e8f3}.dark .science-live-search strong{color:#c6e6f1}.dark .science-live-search span{color:#a5b8c8}.dark .science-editorial-note{background:#243c50;color:#c2d5df}
+@media(max-width:790px){.science-future-hub{padding:18px 15px}.science-heading h3{font-size:20px}.science-live-search{align-items:flex-start;flex-direction:column}.science-live-search button{width:100%}}
 </style>
 </head>
 <body>
@@ -638,6 +664,7 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
         <a class="nav-item" href="https://www.google.com/finance/beta" target="_blank" rel="noopener noreferrer"><span class="nav-emoji">📈</span> Google Finance ↗</a>
         <button class="nav-item" data-region="x-watch"><span class="nav-emoji">𝕏</span> X Business Watch</button>
         <button class="nav-item" data-region="avi-ivi"><span class="nav-emoji">✨</span> అవీ ఇవీ</button>
+        <button class="nav-item" data-region="science-future"><span class="nav-emoji">🧬</span> Science &amp; Future</button>
         <button class="nav-item" data-region="telugu-patrikalu"><span class="nav-emoji">📰</span> తెలుగు పత్రికలు</button>
         <button class="nav-item" data-region="english-magazines"><span class="nav-emoji">📚</span> English Magazines <span class="new-nav-pill">NEW</span></button>
         <button class="nav-item" data-region="saved"><span class="nav-emoji">☆</span> Saved Stories <span class="nav-count" id="savedNavCount">0</span></button>
@@ -702,6 +729,7 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
             <button class="region-tab" data-region="telugu-companies" data-mobile-extra="true" title="Listed Companies">Listed Cos.</button>
             <button class="region-tab" data-region="x-watch" data-mobile-extra="true" title="X Business Watch">𝕏 Watch</button>
             <button class="region-tab" data-region="avi-ivi" data-mobile-extra="true">✨ అవీ ఇవీ</button>
+            <button class="region-tab" data-region="science-future" data-mobile-extra="true">🧬 Science &amp; Future</button>
             <button class="region-tab" data-region="telugu-patrikalu" data-mobile-extra="true">📰 తెలుగు పత్రికలు</button>
             <button class="region-tab" data-region="english-magazines" data-mobile-extra="true" title="English Magazines">📚 Magazines</button>
             <details class="more-region-tabs" id="moreRegionTabs">
@@ -715,6 +743,7 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
                 <button type="button" data-region="telugu-companies">🏢 Listed Companies</button>
                 <button type="button" data-region="x-watch">𝕏 Business Watch</button>
                 <button type="button" data-region="avi-ivi">✨ అవీ ఇవీ</button>
+                <button type="button" data-region="science-future">🧬 Science &amp; Future</button>
                 <button type="button" data-region="telugu-patrikalu">📰 తెలుగు పత్రికలు</button>
                 <button type="button" data-region="english-magazines">📚 English Magazines</button>
               </div>
@@ -836,6 +865,17 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
             <div class="misc-tab-bridge"><span>మీకు నచ్చిన పత్రిక లేదా మ్యాగజైన్‌ నేరుగా తెరవాలా?</span><button type="button" data-region="telugu-patrikalu">📰 తెలుగు పత్రికలు</button><button type="button" data-region="english-magazines">📚 English Magazines</button></div>
             <div class="misc-editorial-note"><strong>Source policy:</strong> Official NASA, WHO, UN News and PIB headlines may appear below when feeds are available. Independent journalism and magazine stories are opened through publisher-specific Google News searches. Press releases are not presented as independent reporting. Publisher permissions and paywalls are respected.</div>
           </section>
+          <section class="science-future-hub" id="scienceFutureHub" aria-label="Science and Future research desk">
+            <div class="science-heading"><div class="science-icon">🧬</div><div>
+              <div class="science-eyebrow">SCIENCE · TECHNOLOGY · WHAT'S NEXT</div>
+              <h3>Science &amp; Future</h3>
+              <p>ప్రపంచాన్ని, పరిశ్రమలను, మన జీవితాలను మార్చగల AI, Physical AI, Robotics, శాస్త్రీయ పరిశోధనలు, కొత్త ఆవిష్కరణలు. ప్రపంచ వార్తలతో పాటు హైదరాబాద్, తెలంగాణ, ఆంధ్రప్రదేశ్ పరిశోధనలకు ప్రత్యేక ప్రాధాన్యం.</p>
+            </div></div>
+            <div class="science-live-search"><div><strong>DISCOVER IMPORTANT DEVELOPMENTS</strong><span>విలువైన వార్తలు వచ్చినప్పుడే ఎంపిక చేసి చూపిస్తాం. రోజూ వార్తలు ఉండాలనే నిబంధన లేదు.</span></div><button id="scienceSearchLive" type="button">🔎 Search Science &amp; Future ↗</button></div>
+            <div class="science-filter-group"><strong>CHOOSE A FIELD</strong><div class="science-topic-chips" id="scienceTopicChips"></div></div>
+            <div class="science-filter-group"><strong>CHOOSE A REGION</strong><div class="science-area-chips" id="scienceAreaChips"></div></div>
+            <div class="science-editorial-note"><strong>Editorial standard:</strong> పరిశోధన ఫలితాలు, శాస్త్రీయ వాస్తవాలు, సంస్థల అధికారిక ప్రకటనలను ధ్రువీకరించిన తర్వాతే ప్రచురించాలి. కంపెనీల ప్రచార ప్రకటనలు స్వతంత్ర శాస్త్రీయ విజయాలుగా చూపకూడదు. వార్తల లింకులు ప్రచురణకర్తకు గుర్తింపు ఇచ్చే Google News click-throughs; ఫీడ్ కవరేజ్ సంపూర్ణమని హామీ లేదు.</div>
+          </section>
           <section class="publisher-hub" id="publisherHub" aria-label="Direct publisher homepages and approved RSS headlines">
             <div class="publisher-headline">
               <span class="publisher-headline-icon" id="publisherIcon">📰</span>
@@ -893,12 +933,12 @@ body.x-watch-open .source-disclosure,body.avi-ivi-open .source-disclosure,body.p
 (() => {
 'use strict';
 const SECTORS = ['All Sectors','Aviation & Airports','Automobiles & EV','Banking & Finance','Corporate & Results','Economy & Policy','Energy & Renewables','FMCG & Retail','Funding & Investments','GCCs','Healthcare & Hospitals','Infrastructure','IT & AI','Logistics & Shipping','Manufacturing','Markets & IPOs','Personal Finance','Pharma & Life Sciences','Real Estate','Startups','Telecom','Tourism & Hospitality','Other Business'];
-const REGION_NAMES = {'global-summit':'Telangana Global Summit 2026','hyderabad-realty':'Hyderabad Real Estate','all':'All News','all-business':'All Business News','india':'India Business News','world':'World Business News','india-general':'India General News','world-general':'World General News','hyderabad':'Hyderabad Business News','andhra-pradesh':'Andhra Pradesh General News','telangana':'Telangana General News','telugu-states':'AP + TG General News','telugu-companies':'Listed Companies','personal-finance':'Personal Finance','x-watch':'X Business Watch','avi-ivi':'అవీ ఇవీ · Beyond Business','telugu-patrikalu':'తెలుగు పత్రికలు','english-magazines':'English Magazines','saved':'Saved Stories'};
+const REGION_NAMES = {'global-summit':'Telangana Global Summit 2026','hyderabad-realty':'Hyderabad Real Estate','all':'All News','all-business':'All Business News','india':'India Business News','world':'World Business News','india-general':'India General News','world-general':'World General News','hyderabad':'Hyderabad Business News','andhra-pradesh':'Andhra Pradesh General News','telangana':'Telangana General News','telugu-states':'AP + TG General News','telugu-companies':'Listed Companies','personal-finance':'Personal Finance','x-watch':'X Business Watch','avi-ivi':'అవీ ఇవీ · Beyond Business','science-future':'Science & Future','telugu-patrikalu':'తెలుగు పత్రికలు','english-magazines':'English Magazines','saved':'Saved Stories'};
 const ICONS = {'Aviation & Airports':'✈','Automobiles & EV':'⚙','Banking & Finance':'₹','Corporate & Results':'▤','Economy & Policy':'◈','Energy & Renewables':'⚡','FMCG & Retail':'▦','Funding & Investments':'↗','GCCs':'◎','Healthcare & Hospitals':'✚','Infrastructure':'▥','IT & AI':'⌘','Logistics & Shipping':'⇄','Manufacturing':'⚒','Markets & IPOs':'↗','Personal Finance':'₹','Pharma & Life Sciences':'✚','Real Estate':'⌂','Startups':'✦','Telecom':'◉','Tourism & Hospitality':'✈','Other Business':'◈'};
 const KNOWN_PAYWALLS=['wsj.com','ft.com','bloomberg.com','nytimes.com','economist.com','livemint.com','thehindu.com','thehindubusinessline.com','economictimes.indiatimes.com','business-standard.com','theinformation.com','barrons.com'];
 const isKnownPaywall=domain=>KNOWN_PAYWALLS.some(d=>domain===d||domain.endsWith('.'+d));
 const GDELT_URL = 'https://api.gdeltproject.org/api/v2/doc/doc';
-const state = {stories:[],region:'all',sector:'all',search:'',hours:'all',sort:'newest',origin:'all',miscTopic:'all',miscArea:'all',publicationTopic:'all',regionalState:'all',realtyType:'all',display:25,saved:{},isFetching:false,checked:null,lastError:null,sourceStatus:null};
+const state = {stories:[],region:'all',sector:'all',search:'',hours:'all',sort:'newest',origin:'all',miscTopic:'all',miscArea:'all',scienceTopic:'all',scienceArea:'all',publicationTopic:'all',regionalState:'all',realtyType:'all',display:25,saved:{},isFetching:false,checked:null,lastError:null,sourceStatus:null};
 const $ = id => document.getElementById(id);
 const escapeHTML = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isHttp = s => {try {const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}};
@@ -1248,6 +1288,38 @@ const PUBLISHER_TOPIC_OPTIONS=[
  ['Culture & Heritage','🎨 కళలు–సంస్కృతి'],['Science & Space','🔭 సైన్స్'],
  ['Environment & Nature','🌎 పర్యావరణం'],['World & Society','🌐 సమాజం']
 ];
+const SCIENCE_TOPICS=[
+ ['all','✨ All fields'],['AI & Physical AI','🤖 AI & Physical AI'],['Robotics & Humanoids','🦾 Robotics & Humanoids'],
+ ['Space & Astronomy','🚀 Space & Astronomy'],['Quantum & Semiconductors','⚛️ Quantum & Chips'],
+ ['Biotech & Medicine','🧬 Biotech & Medicine'],['Future Tech & Materials','🔋 Future Tech'],
+ ['Research & Discoveries','🔬 Research & Discoveries']
+];
+const SCIENCE_AREAS=[
+ ['all','🌐 Everywhere'],['world','🌍 World'],['india','🇮🇳 India'],
+ ['telugu','🌺 Telugu States'],['hyderabad','🏙️ Hyderabad'],
+ ['andhra-pradesh','📍 Andhra Pradesh'],['telangana','📍 Telangana']
+];
+const SCIENCE_AREA_QUERY={all:'',world:'(world OR international)',india:'India',telugu:'(Hyderabad OR Telangana OR "Andhra Pradesh" OR Visakhapatnam)',hyderabad:'Hyderabad',telangana:'Telangana','andhra-pradesh':'"Andhra Pradesh"'};
+function scienceFutureKeywords(){
+ const topics={all:'("physical AI" OR humanoid OR robotics OR "artificial intelligence research" OR quantum OR semiconductor OR biotechnology OR "space science" OR "scientific discovery")','AI & Physical AI':'("physical AI" OR "embodied AI" OR "artificial intelligence research" OR "AI breakthrough")','Robotics & Humanoids':'(humanoid OR robotics OR "autonomous robot" OR "robot navigation")','Space & Astronomy':'(ISRO OR NASA OR astronomy OR "space science" OR satellite)','Quantum & Semiconductors':'("quantum computing" OR semiconductor OR "chip research")','Biotech & Medicine':'(biotechnology OR genomics OR "gene therapy" OR "medical research")','Future Tech & Materials':'("fusion energy" OR battery OR "advanced materials" OR "future technology")','Research & Discoveries':'("scientific discovery" OR scientists OR "research breakthrough" OR "peer reviewed")'};
+ return [SCIENCE_AREA_QUERY[state.scienceArea]||'',topics[state.scienceTopic]||topics.all].filter(Boolean).join(' ')+' when:7d';
+}
+function scienceFutureFiltered(item){
+ if(item.desk!=='science-future')return false;
+ if(state.scienceTopic!=='all'&&item.sector!==state.scienceTopic)return false;
+ const area=state.scienceArea;
+ if(area==='all')return true;
+ if(area==='telugu')return ['hyderabad','telangana','andhra-pradesh','india'].includes(item.region);
+ if(area==='india')return ['india','hyderabad','telangana','andhra-pradesh'].includes(item.region);
+ return item.region===area;
+}
+function setupScienceFutureHub(){
+ for(const [id,label] of SCIENCE_TOPICS){const b=document.createElement('button');b.type='button';b.className='science-topic-chip';b.dataset.scienceTopic=id;b.textContent=label;$('scienceTopicChips').append(b)}
+ for(const [id,label] of SCIENCE_AREAS){const b=document.createElement('button');b.type='button';b.className='science-area-chip';b.dataset.scienceArea=id;b.textContent=label;$('scienceAreaChips').append(b)}
+ $('scienceTopicChips').addEventListener('click',e=>{const b=e.target.closest('[data-science-topic]');if(!b)return;state.scienceTopic=b.dataset.scienceTopic;state.display=25;saveView(true);render()});
+ $('scienceAreaChips').addEventListener('click',e=>{const b=e.target.closest('[data-science-area]');if(!b)return;state.scienceArea=b.dataset.scienceArea;state.display=25;saveView(true);render()});
+ $('scienceSearchLive').addEventListener('click',()=>{const a=document.createElement('a');a.href=googleNewsUrl(scienceFutureKeywords());a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove()});
+}
 const MISC_AREA_QUERY={
  'all':'',world:'(world OR international)',india:'India',
  telugu:'(Hyderabad OR Telangana OR "Andhra Pradesh" OR Visakhapatnam)',
@@ -1359,10 +1431,10 @@ function renderPublisherHub(){
  }
 }
 
-function resetFilters(){state.sector='all';state.search='';state.hours='all';state.sort='newest';state.origin='all';state.miscTopic='all';state.miscArea='all';state.publicationTopic='all';state.regionalState='all';state.realtyType='all';state.display=25;$('sectorSelect').value='all';$('searchInput').value='';$('timeSelect').value='all';$('sortSelect').value='newest';$('originSelect').value='all'}
+function resetFilters(){state.sector='all';state.search='';state.hours='all';state.sort='newest';state.origin='all';state.miscTopic='all';state.miscArea='all';state.scienceTopic='all';state.scienceArea='all';state.publicationTopic='all';state.regionalState='all';state.realtyType='all';state.display=25;$('sectorSelect').value='all';$('searchInput').value='';$('timeSelect').value='all';$('sortSelect').value='newest';$('originSelect').value='all'}
 function addressForView(){
  const url=new URL(location.href);
- for(const param of ['sector','q','hours','sort','origin','topic','area','pubtopic','state','realty'])url.searchParams.delete(param);
+ for(const param of ['sector','q','hours','sort','origin','topic','area','pubtopic','state','realty','sctopic','scarea'])url.searchParams.delete(param);
  if(state.sector!=='all')url.searchParams.set('sector',state.sector);
  if(state.search)url.searchParams.set('q',state.search);
  if(state.hours!=='all')url.searchParams.set('hours',state.hours);
@@ -1370,6 +1442,8 @@ function addressForView(){
  if(state.origin!=='all')url.searchParams.set('origin',state.origin);
  if(state.region==='avi-ivi'&&state.miscTopic!=='all')url.searchParams.set('topic',state.miscTopic);
  if(state.region==='avi-ivi'&&state.miscArea!=='all')url.searchParams.set('area',state.miscArea);
+ if(state.region==='science-future'&&state.scienceTopic!=='all')url.searchParams.set('sctopic',state.scienceTopic);
+ if(state.region==='science-future'&&state.scienceArea!=='all')url.searchParams.set('scarea',state.scienceArea);
  if(state.region==='english-magazines'&&state.publicationTopic!=='all')url.searchParams.set('pubtopic',state.publicationTopic);
  if(state.region==='telugu-states'&&state.regionalState!=='all')url.searchParams.set('state',state.regionalState);
  if(state.region==='hyderabad-realty'&&state.realtyType!=='all')url.searchParams.set('realty',state.realtyType);
@@ -1388,6 +1462,8 @@ function restoreView(){
  state.origin=['all','official','exchange','publisher','nse','bse','rbi'].includes(q.get('origin'))?q.get('origin'):'all';
  state.miscTopic=MISC_TOPICS.some(([id])=>id===q.get('topic'))?q.get('topic'):'all';
  state.miscArea=MISC_AREAS.some(([id])=>id===q.get('area'))?q.get('area'):'all';
+ state.scienceTopic=SCIENCE_TOPICS.some(([id])=>id===q.get('sctopic'))?q.get('sctopic'):'all';
+ state.scienceArea=SCIENCE_AREAS.some(([id])=>id===q.get('scarea'))?q.get('scarea'):'all';
  state.publicationTopic=PUBLISHER_TOPIC_OPTIONS.some(([id])=>id===q.get('pubtopic'))?q.get('pubtopic'):'all';
  state.regionalState=['andhra-pradesh','telangana'].includes(q.get('state'))?q.get('state'):'all';
  state.realtyType=['all','Reports','Deals','Residential','Retail','Regulation'].includes(q.get('realty'))?q.get('realty'):'all';
@@ -1426,6 +1502,7 @@ function getVisible(){let list=state.region==='saved'?Object.values(state.saved)
  else if(selectedDesk==='global-summit'){if(!isSummitStory(item))return false;}
  else if(selectedDesk==='all-business'){if(!['business','regional-business'].includes(item.desk))return false;}
  else if(selectedDesk==='avi-ivi'){if(!miscFiltered(item))return false;}
+ else if(selectedDesk==='science-future'){if(!scienceFutureFiltered(item))return false;}
  else if(['telugu-states','andhra-pradesh','telangana'].includes(selectedDesk)){
    // The three GENERAL NEWS desks take EVERY captured regional headline,
    // regardless of topic or original desk; all other specialist tabs are unchanged.
@@ -1463,17 +1540,19 @@ function getVisible(){let list=state.region==='saved'?Object.values(state.saved)
  else if(isPublisherDesk(selectedDesk)){
    if(item.desk!==selectedDesk)return false;
    if(selectedDesk==='english-magazines'&&state.publicationTopic!=='all'&&item.sector!==state.publicationTopic)return false;
- }else if(selectedDesk!=='saved'&&!['business','regional-business'].includes(item.desk))return false;if(state.region!=='all'&&state.region!=='saved'&&state.region!=='avi-ivi'&&!isPublisherDesk(state.region)){if(state.region==='hyderabad-realty'){if(!isHyderabadRealEstateStory(item))return false;}else if(state.region==='telugu-states'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telugu-companies'){if(!isListedCompanyStory(item))return false;}else if(state.region==='hyderabad'){if(!isHyderabadBusinessStory(item))return false;}else if(state.region==='personal-finance'){if(!isPersonalFinanceStory(item))return false;}else if(state.region==='global-summit'){if(!isSummitStory(item))return false;}else if(state.region==='all-business'){/* Business desk is multi-region. */}else if(state.region==='india-general'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg','india'].includes(item.region))return false;}else if(state.region==='world-general'){if(item.region!=='world')return false;}else if(state.region==='india'){if(!['hyderabad','telangana','andhra-pradesh','india'].includes(item.region))return false;}else if(state.region==='andhra-pradesh'){if(!['andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telangana'){if(!['telangana','hyderabad','ap-tg'].includes(item.region))return false;}else if(item.region!==state.region)return false}
+ }else if(selectedDesk!=='saved'&&!['business','regional-business'].includes(item.desk))return false;if(state.region!=='all'&&state.region!=='saved'&&state.region!=='avi-ivi'&&state.region!=='science-future'&&!isPublisherDesk(state.region)){if(state.region==='hyderabad-realty'){if(!isHyderabadRealEstateStory(item))return false;}else if(state.region==='telugu-states'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telugu-companies'){if(!isListedCompanyStory(item))return false;}else if(state.region==='hyderabad'){if(!isHyderabadBusinessStory(item))return false;}else if(state.region==='personal-finance'){if(!isPersonalFinanceStory(item))return false;}else if(state.region==='global-summit'){if(!isSummitStory(item))return false;}else if(state.region==='all-business'){/* Business desk is multi-region. */}else if(state.region==='india-general'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg','india'].includes(item.region))return false;}else if(state.region==='world-general'){if(item.region!=='world')return false;}else if(state.region==='india'){if(!['hyderabad','telangana','andhra-pradesh','india'].includes(item.region))return false;}else if(state.region==='andhra-pradesh'){if(!['andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telangana'){if(!['telangana','hyderabad','ap-tg'].includes(item.region))return false;}else if(item.region!==state.region)return false}
  if(state.sector!=='all'&&item.sector!==state.sector)return false;
  if(state.hours!=='all'&&(!dateKey(item.seen)||Date.now()-dateKey(item.seen)>Number(state.hours)*3600000))return false;
  if(!sourceMatches(item))return false;
  if(state.search&&!matchSearch(item,state.search))return false;return true}).sort((a,b)=>state.sort==='oldest'?dateKey(a.seen)-dateKey(b.seen):state.sort==='source'?a.source.localeCompare(b.source):dateKey(b.seen)-dateKey(a.seen))}
-function render(){document.body.classList.toggle('x-watch-open',state.region==='x-watch');document.body.classList.toggle('avi-ivi-open',state.region==='avi-ivi');document.body.classList.toggle('publisher-open',isPublisherDesk(state.region));document.body.classList.toggle('english-magazines-open',state.region==='english-magazines');const title=REGION_NAMES[state.region]||REGION_NAMES.all;const visible=getVisible();$('crumb').textContent=title;$('feedHeading').innerHTML=state.region==='x-watch'?'𝕏 X Business <span class="heading-light">Watch</span>':`${escapeHTML(title.replace(' Business News',''))} <span class="heading-light">${state.region==='saved'?'':state.region==='all'?'Feed':'News Feed'}</span>`;$('resultsCount').textContent=isPublisherDesk(state.region)?
+function render(){document.body.classList.toggle('x-watch-open',state.region==='x-watch');document.body.classList.toggle('avi-ivi-open',state.region==='avi-ivi');document.body.classList.toggle('science-future-open',state.region==='science-future');document.body.classList.toggle('publisher-open',isPublisherDesk(state.region));document.body.classList.toggle('english-magazines-open',state.region==='english-magazines');const title=REGION_NAMES[state.region]||REGION_NAMES.all;const visible=getVisible();$('crumb').textContent=title;$('feedHeading').innerHTML=state.region==='x-watch'?'𝕏 X Business <span class="heading-light">Watch</span>':`${escapeHTML(title.replace(' Business News',''))} <span class="heading-light">${state.region==='saved'?'':state.region==='all'?'Feed':'News Feed'}</span>`;$('resultsCount').textContent=isPublisherDesk(state.region)?
  `${visible.length.toLocaleString('en-IN')} permitted RSS ${visible.length===1?'headline':'headlines'} · click a publication above to open its original homepage`:
  ['india-general','world-general'].includes(state.region)?
  `${visible.length.toLocaleString('en-IN')} all-topic headlines · news, health, crime, sport, entertainment, science, technology and business`:
  state.region==='telugu-states'?
  `${visible.length.toLocaleString('en-IN')} AP + TG general news links · English & Telugu · politics, public affairs and daily life`:
+ state.region==='science-future'?
+ `${visible.length.toLocaleString('en-IN')} selected science and technology stories · ${state.stories.filter(x=>x.desk==='science-future').length} in this specialist desk`:
  state.region==='avi-ivi'?
  `${visible.length.toLocaleString('en-IN')} interesting ${visible.length===1?'story':'stories'} · ${state.stories.filter(x=>x.desk==='avi-ivi').length} beyond-business links`:
  state.region==='hyderabad-realty'?
@@ -1484,11 +1563,13 @@ function render(){document.body.classList.toggle('x-watch-open',state.region==='
  `${visible.length.toLocaleString('en-IN')} Hyderabad, Telangana & Andhra Pradesh business links`:
  `${visible.length.toLocaleString('en-IN')} matching ${visible.length===1?'story':'stories'} · ${state.stories.filter(x=>x.desk==='business').length.toLocaleString('en-IN')} in business feed`;
  document.querySelectorAll('[data-region]').forEach(el=>el.classList.toggle('active',el.dataset.region===state.region));
- const extraTab=['india-general','world-general','telugu-states','telugu-companies','x-watch','avi-ivi','telugu-patrikalu','english-magazines'].includes(state.region);
+ const extraTab=['india-general','world-general','telugu-states','telugu-companies','x-watch','avi-ivi','science-future','telugu-patrikalu','english-magazines'].includes(state.region);
  const moreToggle=$('moreRegionTabs');if(moreToggle)moreToggle.classList.toggle('active',extraTab);
  document.querySelectorAll('.sector-side,.sector-chip').forEach(el=>el.classList.toggle('active',el.dataset.sector===state.sector));
  document.querySelectorAll('[data-misc-topic]').forEach(el=>{const active=el.dataset.miscTopic===state.miscTopic;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
  document.querySelectorAll('[data-misc-area]').forEach(el=>{const active=el.dataset.miscArea===state.miscArea;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+ document.querySelectorAll('[data-science-topic]').forEach(el=>{const active=el.dataset.scienceTopic===state.scienceTopic;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+ document.querySelectorAll('[data-science-area]').forEach(el=>{const active=el.dataset.scienceArea===state.scienceArea;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
  $('regionalGeneralBar').hidden=state.region!=='telugu-states';
  $('teluguRssSources').hidden=!['andhra-pradesh','telangana','telugu-states','hyderabad','telugu-patrikalu'].includes(state.region);
  $('realtyTools').hidden=state.region!=='hyderabad-realty';
@@ -1513,7 +1594,9 @@ function render(){document.body.classList.toggle('x-watch-open',state.region==='
  state.region==='telugu-companies'?
  'Hyderabad, Telangana and AP corporate news: pharma, GCCs, IT, startups, funding, hospitals, aviation and listed company disclosures.':
  state.region==='avi-ivi'?
- 'Latest official UN News / NASA and beyond-business stories. Select a separate publisher tab for direct magazine and Telugu paper homepages.':
+  'Selective, source-attributed science and technology discoveries. Research claims are shown only after editorial verification; Google News discovery coverage is not exhaustive.':
+ state.region==='avi-ivi'?
+ 'Latest official UN News / NASA and beyond-business stories.'Latest official UN News / NASA and beyond-business stories. Select a separate publisher tab for direct magazine and Telugu paper homepages.':
  state.region==='all'? 'All available Indian and world news, every topic and every desk, attributed to sources.':'Original-source business headlines and official filings, indexed and refreshed automatically.';
  if(isPublisherDesk(state.region))renderPublisherHub();
  $('savedNavCount').textContent=savedCount();$('allNavCount').textContent=state.stories.length||'—';$('metricStories').textContent=state.stories.length.toLocaleString('en-IN');$('metricSources').textContent=new Set(state.stories.map(x=>x.domain)).size.toLocaleString('en-IN');$('metricUpdated').textContent=state.checked?formatIST(state.checked):'Pending';
@@ -1625,7 +1708,7 @@ try{if(localStorage.getItem('mbn-theme')==='dark')document.body.classList.add('d
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus()}if(e.key==='Escape'){$('sidebar').classList.remove('open');$('searchInput').blur()}});
  window.addEventListener('popstate',()=>{restoreView();render()});
  window.addEventListener('hashchange',()=>{restoreView();render()});
- setupXWatch();setupMiscHub();setupPublisherHub();restoreView();$('copyrightYear').textContent=new Date().getFullYear();tickClock();setInterval(tickClock,30000);render();refresh();setInterval(()=>{if(!document.hidden)refresh()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!state.checked||Date.now()-dateKey(state.checked)>5*60*1000))refresh()});
+ setupXWatch();setupMiscHub();setupScienceFutureHub();setupPublisherHub();restoreView();$('copyrightYear').textContent=new Date().getFullYear();tickClock();setInterval(tickClock,30000);render();refresh();setInterval(()=>{if(!document.hidden)refresh()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!state.checked||Date.now()-dateKey(state.checked)>5*60*1000))refresh()});
 }
 document.addEventListener('DOMContentLoaded',init);
 })();
