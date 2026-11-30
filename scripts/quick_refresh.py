@@ -16,6 +16,7 @@ from zerodha_pulse import collect_pulse
 from fortune_india import collect_fortune_india
 from global_summit import collect_global_summit
 from avi_ivi import collect_avi_ivi
+from science_future import collect_science_future
 from world_google_news import collect_world
 from all_general_news import collect_general_news
 from reuters_google_news import collect_reuters
@@ -88,6 +89,7 @@ def main():
         "fortune_india":collect_fortune_india,
         "invest_telangana_global_summit":collect_global_summit,
         "avi_ivi":collect_avi_ivi,
+        "science_future":collect_science_future,
         "world_discovery":collect_world,
         "india_world_general":collect_general_news,
         "reuters_discovery":collect_reuters,
@@ -221,7 +223,7 @@ def main():
     rows=[v for v in rows if v.get("summit_event")!=SUMMIT_ID]
     # Preserve quotas so a large national feed cannot displace local or PF news.
     quotas={"business":12000,"personal-finance":12000,"india-general":12000,"world-general":12000,"regional-business":2000,
-            "regional-general":12000,"avi-ivi":12000,"english-magazines":12000,
+            "regional-general":12000,"avi-ivi":12000,"science-future":12000,"english-magazines":12000,
             "telugu-patrikalu":1500}
     desk_counts={}
     kept=[]
