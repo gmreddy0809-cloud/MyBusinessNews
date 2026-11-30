@@ -17,6 +17,19 @@ from rss_sources import cleanup, first_text, feed_date
 
 RSS_BASE = "https://news.google.com/rss/search"
 MAX_BYTES = 1_500_000
+TRUSTED_DOMAINS = (
+    "nature.com", "science.org", "sciencemag.org", "phys.org", "sciencedaily.com",
+    "technologyreview.com", "spectrum.ieee.org", "ieee.org", "wired.com", "arstechnica.com",
+    "newscientist.com", "scientificamerican.com", "theconversation.com", "reuters.com",
+    "apnews.com", "bbc.com", "bbc.co.uk", "theguardian.com", "thehindu.com",
+    "thehindubusinessline.com", "indianexpress.com", "timesofindia.indiatimes.com",
+    "economictimes.indiatimes.com", "business-standard.com", "moneycontrol.com",
+    "cnbctv18.com", "yourstory.com", "inc42.com", "the-ken.com", "theprint.in",
+    "hindustantimes.com", "ndtv.com", "ndtvprofit.com", "indiatoday.in",
+    "iiit.ac.in", "cie.iiit.ac.in", "iith.ac.in", "iitb.ac.in", "iitd.ac.in",
+    "iisc.ac.in", "dst.gov.in", "meity.gov.in", "drdo.gov.in", "indiaai.gov.in",
+    "startupindia.gov.in", "isro.gov.in", "nasa.gov", "science.nasa.gov", "pib.gov.in",
+)
 
 # Focused searches rotate through the half-hour collector. Local research gets
 # explicit queries so Hyderabad/AP/Telangana work is not left to broad keywords.
@@ -68,8 +81,8 @@ def classify_region(title, hint):
             return region
     if hint == "telugu":
         return "india"
-    if hint in ("india", "hyderabad", "andhra-pradesh", "telangana"):
-        return hint
+    if hint == "india":
+        return "india"
     if re.search(r'\bIndia|Indian|ISRO\b', title, re.I):
         return "india"
     return "world"
@@ -90,6 +103,8 @@ def parse_feed(xml, category, region_hint="world", now=None):
         hostname = (urlparse(source.attrib.get("url", "")).hostname or "").lower().removeprefix("www.")
         if not publisher or not hostname or "." not in hostname:
             continue
+        if not any(hostname == domain or hostname.endswith("." + domain) for domain in TRUSTED_DOMAINS):
+            continue
         title = cleanup(first_text(node, ["title"]))
         if title.lower().endswith(" - " + publisher.lower()):
             title = title[:-(len(publisher) + 3)].strip()
@@ -102,10 +117,13 @@ def parse_feed(xml, category, region_hint="world", now=None):
         published = feed_date(first_text(node, ["pubDate"]))
         if not published or published > now + timedelta(hours=2) or published < now - timedelta(days=7):
             continue
+        region = classify_region(title, region_hint)
+        if region_hint == "hyderabad" and hostname.endswith("iiit.ac.in"):
+            region = "hyderabad"
         found.append({
             "id": link, "url": link, "title": title,
             "source": publisher + " • Google News", "domain": hostname,
-            "region": classify_region(title, region_hint), "sector": category,
+            "region": region, "sector": category,
             "seen": published.isoformat(), "time_basis": "google_rss",
             "sourcecountry": "India" if region_hint != "world" else "",
             "origin": "google-news-rss", "desk": "science-future",
