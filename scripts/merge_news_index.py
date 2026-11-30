@@ -46,6 +46,11 @@ def merge(current,candidate):
         if winner.get("desk") in general_desks and loser.get("desk") not in general_desks:
             for key in ("desk","region","sector","source","origin","regional_business","reader_finance","listed_company"):
                 if key in loser:winner[key]=loser[key]
+        # Keep a Science & Future classification when the same headline is
+        # also found by a broad business or all-topic collector.
+        if loser.get("desk")=="science-future" and winner.get("desk") in ("business","india-general","world-general",None):
+            for key in ("desk","region","sector","source","origin","link_type"):
+                if key in loser:winner[key]=loser[key]
         if loser.get("real_estate_kind") and not winner_had_realty:
             for key in ("sector","desk","region","real_estate_kind","regional_business"):
                 if key in loser:winner[key]=loser[key]
