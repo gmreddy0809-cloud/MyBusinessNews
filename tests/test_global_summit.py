@@ -18,7 +18,7 @@ class GlobalSummitTests(unittest.TestCase):
         self.assertEqual(rows[1]["desk"],"regional-general")
         self.assertTrue(all(r["summit_event"]=="invest-telangana-global-summit-2026" for r in rows))
     def test_old_and_unrelated_items_excluded(self):
-        xml=('<rss><channel>'+item("Invest Telangana Global Summit 2026 investments","Sat, 14 Nov 2026 09:00:00 GMT")+
+        xml=('<rss><channel>'+item("Invest Telangana Global Summit 2026 investments","Sat, 31 Oct 2026 09:00:00 GMT")+
              item("Hyderabad cricket match score")+'</channel></rss>').encode()
         self.assertEqual(parse_feed(xml,NOW),[])
 if __name__=="__main__":unittest.main()
