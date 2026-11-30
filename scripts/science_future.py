@@ -20,7 +20,10 @@ MAX_BYTES = 1_500_000
 TRUSTED_DOMAINS = (
     "nature.com", "science.org", "sciencemag.org", "phys.org", "sciencedaily.com",
     "technologyreview.com", "spectrum.ieee.org", "ieee.org", "wired.com", "arstechnica.com",
-    "newscientist.com", "scientificamerican.com", "theconversation.com", "reuters.com",
+    "newscientist.com", "scientificamerican.com", "theconversation.com", "channelnewsasia.com",
+    "techcrunch.com", "venturebeat.com", "theverge.com", "engadget.com", "zdnet.com", "cnet.com",
+    "therobotreport.com", "roboticsbusinessreview.com", "hyderabadmail.com", "telanganatoday.com",
+    "deccanherald.com", "newindianexpress.com", "financialexpress.com", "thehansindia.com", "reuters.com",
     "apnews.com", "bbc.com", "bbc.co.uk", "theguardian.com", "thehindu.com",
     "thehindubusinessline.com", "indianexpress.com", "timesofindia.indiatimes.com",
     "economictimes.indiatimes.com", "business-standard.com", "moneycontrol.com",
