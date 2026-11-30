@@ -15,13 +15,13 @@ class ScienceFutureTests(unittest.TestCase):
           <title>Indian startup demonstrates a new humanoid robot using physical AI - IEEE Spectrum</title>
           <link>https://news.google.com/rss/articles/example</link>
           <pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
-          <source url="https://spectrum.ieee.org">Example Science</source>
+          <source url="https://spectrum.ieee.org">IEEE Spectrum</source>
         </item></channel></rss>"""
         rows = science_future.parse_feed(xml, "Robotics & Humanoids", "india", now)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["desk"], "science-future")
         self.assertEqual(rows[0]["region"], "india")
-        self.assertEqual(rows[0]["source"], "Example Science • Google News")
+        self.assertEqual(rows[0]["source"], "IEEE Spectrum • Google News")
         self.assertEqual(rows[0]["time_basis"], "google_rss")
 
     def test_hyderabad_research_gets_local_region(self):
