@@ -12,10 +12,10 @@ class ScienceFutureTests(unittest.TestCase):
     def test_physical_ai_story_is_classified_and_source_credited(self):
         now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)
         xml = b"""<rss><channel><item>
-          <title>Indian startup demonstrates a new humanoid robot using physical AI - Example Science</title>
+          <title>Indian startup demonstrates a new humanoid robot using physical AI - IEEE Spectrum</title>
           <link>https://news.google.com/rss/articles/example</link>
           <pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
-          <source url="https://example-science.com">Example Science</source>
+          <source url="https://spectrum.ieee.org">Example Science</source>
         </item></channel></rss>"""
         rows = science_future.parse_feed(xml, "Robotics & Humanoids", "india", now)
         self.assertEqual(len(rows), 1)
@@ -30,7 +30,7 @@ class ScienceFutureTests(unittest.TestCase):
           <title>IIIT Hyderabad researchers develop AI-powered robot navigation system</title>
           <link>https://news.google.com/rss/articles/hyd</link>
           <pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
-          <source url="https://research.example.org">Research Journal</source>
+          <source url="https://www.iiit.ac.in">IIIT Hyderabad</source>
         </item></channel></rss>"""
         rows = science_future.parse_feed(xml, "AI & Physical AI", "hyderabad", now)
         self.assertEqual(rows[0]["region"], "hyderabad")
@@ -41,12 +41,12 @@ class ScienceFutureTests(unittest.TestCase):
           <item><title>AI company shares surge after quarterly earnings</title>
             <link>https://news.google.com/rss/articles/stock</link>
             <pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
-            <source url="https://markets.example.com">Markets Daily</source>
+            <source url="https://www.reuters.com">Reuters</source>
           </item>
           <item><title>Best AI tools: a beginner course and webinar guide</title>
             <link>https://news.google.com/rss/articles/course</link>
             <pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate>
-            <source url="https://tools.example.com">Tools Daily</source>
+            <source url="https://www.technologyreview.com">MIT Technology Review</source>
           </item>
         </channel></rss>"""
         self.assertEqual(science_future.parse_feed(xml, "AI & Physical AI", "world", now), [])
