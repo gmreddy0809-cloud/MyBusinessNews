@@ -183,6 +183,9 @@ def main():
                 if incoming_desk=="business" and prior_desk=="regional-business":
                     for field in ("desk","region","sector","regional_business","real_estate_kind"):
                         if field in prior:entry[field]=prior[field]
+                if incoming_desk=="business" and prior_desk=="science-future":
+                    for field in ("desk","region","sector","source","origin","link_type"):
+                        if field in prior:entry[field]=prior[field]
                 if incoming_desk in general_desks and prior_desk not in general_desks:
                     for field in ("desk","region","sector","source","origin","regional_business","reader_finance","listed_company"):
                         if field in prior:entry[field]=prior[field]
