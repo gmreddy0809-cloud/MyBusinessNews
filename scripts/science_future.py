@@ -136,7 +136,7 @@ def collect_science_future(cycle=None):
     if cycle is None:
         cycle = int(datetime.now(timezone.utc).timestamp() // 1800)
     # Eight targeted searches each half-hour; all 18 search families rotate
-    # through roughly 70 minutes. A quiet desk is intentional when nothing qualifies.
+    # through roughly 90 minutes. A quiet desk is intentional when nothing qualifies.
     per_run = 8
     chosen = [SCIENCE_QUERIES[(cycle * per_run + i) % len(SCIENCE_QUERIES)] for i in range(per_run)]
     report = {"queries": len(chosen), "successful_feeds": 0, "accepted": 0,
