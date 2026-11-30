@@ -1593,10 +1593,10 @@ function render(){document.body.classList.toggle('x-watch-open',state.region==='
  'Personal finance headlines discovered via Google News RSS and official sources, with publisher credit. Google News click-throughs may redirect to publishers; coverage is not guaranteed complete.':
  state.region==='telugu-companies'?
  'Hyderabad, Telangana and AP corporate news: pharma, GCCs, IT, startups, funding, hospitals, aviation and listed company disclosures.':
+ state.region==='science-future'?
+ 'Selective, source-attributed science and technology discoveries. Research claims are shown only after editorial verification; Google News discovery coverage is not exhaustive.':
  state.region==='avi-ivi'?
-  'Selective, source-attributed science and technology discoveries. Research claims are shown only after editorial verification; Google News discovery coverage is not exhaustive.':
- state.region==='avi-ivi'?
- 'Latest official UN News / NASA and beyond-business stories.'Latest official UN News / NASA and beyond-business stories. Select a separate publisher tab for direct magazine and Telugu paper homepages.':
+ 'Latest official UN News / NASA and beyond-business stories. Select a separate publisher tab for direct magazine and Telugu paper homepages.':
  state.region==='all'? 'All available Indian and world news, every topic and every desk, attributed to sources.':'Original-source business headlines and official filings, indexed and refreshed automatically.';
  if(isPublisherDesk(state.region))renderPublisherHub();
  $('savedNavCount').textContent=savedCount();$('allNavCount').textContent=state.stories.length||'—';$('metricStories').textContent=state.stories.length.toLocaleString('en-IN');$('metricSources').textContent=new Set(state.stories.map(x=>x.domain)).size.toLocaleString('en-IN');$('metricUpdated').textContent=state.checked?formatIST(state.checked):'Pending';
