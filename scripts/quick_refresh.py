@@ -14,6 +14,7 @@ from tempfile import NamedTemporaryFile
 from rss_sources import collect_official
 from zerodha_pulse import collect_pulse
 from fortune_india import collect_fortune_india
+from inc42 import collect_inc42
 from global_summit import collect_global_summit
 from avi_ivi import collect_avi_ivi
 from science_future import collect_science_future
@@ -87,6 +88,7 @@ def main():
         "official":collect_official,
         "zerodha_pulse":collect_pulse,
         "fortune_india":collect_fortune_india,
+        "inc42":collect_inc42,
         "invest_telangana_global_summit":collect_global_summit,
         "avi_ivi":collect_avi_ivi,
         "science_future":collect_science_future,
