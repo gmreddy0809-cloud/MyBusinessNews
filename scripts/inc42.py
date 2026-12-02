@@ -21,13 +21,13 @@ QUERIES = (
     'site:inc42.com (business OR companies OR IPO OR acquisition OR enterprise) when:7d',
     'site:inc42.com (Hyderabad OR Telangana OR "Andhra Pradesh" OR Vizag) when:7d',
 )
-SKIP = re.compile(r"\\b(cricket|football|horoscope|celebrity|movie review)\\b", re.I)
+SKIP = re.compile(r"\b(cricket|football|horoscope|celebrity|movie review)\b", re.I)
 RELEVANT = re.compile(
-    r"\\b(start.?ups?|funding|venture capital|\\bvc\\b|investments?|"
-    r"technology|\\bai\\b|artificial intelligence|saas|fintech|deep.?tech|"
+    r"\b(start.?ups?|funding|venture capital|\bvc\b|investments?|"
+    r"technology|\bai\b|artificial intelligence|saas|fintech|deep.?tech|"
     r"enterprise|business|companies|company|ipo|acquisition|merger|"
     r"founder|unicorn|e.?commerce|consumer tech|gaming|health.?tech|"
-    r"ed.?tech|mobility|manufactur|pharma|biotech|gccs?|global capability)\\b", re.I
+    r"ed.?tech|mobility|manufactur|pharma|biotech|gccs?|global capability)\b", re.I
 )
 
 def parse_feed(xml, now=None):
