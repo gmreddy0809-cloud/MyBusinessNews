@@ -1490,6 +1490,22 @@ function timeLabel(item){
  const kind=item.time_basis==='feed'?'Feed date':item.time_basis==='google_rss'?'Google News date':item.time_basis==='first_seen'?'First seen':'Indexed';
  return kind+' · '+formatIST(item.seen);
 }
+function getVisible(){let list=state.region==='saved'?Object.values(state.saved):state.stories;return list.filter(item=>{
+ const selectedDesk=state.region;
+ if(selectedDesk==='all'){/* Everything indexed: no desk or region exclusions. */}
+ else if(selectedDesk==='all-business'){if(!['business','regional-business'].includes(item.desk))return false;}
+ else if(selectedDesk==='avi-ivi'){if(!miscFiltered(item))return false;}
+ else if(selectedDesk==='science-future'){if(!scienceFutureFiltered(item))return false;}
+ else if(['telugu-states','andhra-pradesh','telangana'].includes(selectedDesk)){
+   // The three GENERAL NEWS desks take EVERY captured regional headline,
+   // regardless of topic or original desk; all other specialist tabs are unchanged.
+   const area=item.region;
+   if(!['andhra-pradesh','telangana','hyderabad','ap-tg'].includes(area))return false;
+   if(selectedDesk==='andhra-pradesh'&&!['andhra-pradesh','ap-tg'].includes(area))return false;
+   if(selectedDesk==='telangana'&&!['telangana','hyderabad','ap-tg'].includes(area))return false;
+   if(selectedDesk==='telugu-states'&&state.regionalState==='andhra-pradesh'&&!['andhra-pradesh','ap-tg'].includes(area))return false;
+   if(selectedDesk==='telugu-states'&&state.regionalState==='telangana'&&!['telangana','hyderabad','ap-tg'].includes(area))return false;
+ }
  else if(selectedDesk==='india-general'){
    // General-news desk only. India Business, regional business and PF have
    // their own tabs; do not let their much larger indexes bury public news.
