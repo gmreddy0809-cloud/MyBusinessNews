@@ -654,7 +654,6 @@ body.science-future-open #sectorSelect{display:none}
         <button class="nav-item" data-region="india-general"><span class="nav-emoji">📰</span> India General News</button>
         <button class="nav-item" data-region="world-general"><span class="nav-emoji">🌐</span> World General News</button>
         <button class="nav-item" data-region="hyderabad"><span class="nav-emoji">◉</span> Hyderabad</button>
-        <button class="nav-item" data-region="global-summit"><span class="nav-emoji">🌐</span> Telangana Global Summit</button>
         <button class="nav-item" data-region="hyderabad-realty"><span class="nav-emoji">🏙</span> Hyderabad Realty</button>
         <button class="nav-item" data-region="andhra-pradesh"><span class="nav-emoji">📍</span> AP</button>
         <button class="nav-item" data-region="telangana"><span class="nav-emoji">📍</span> TG</button>
@@ -723,7 +722,6 @@ body.science-future-open #sectorSelect{display:none}
             <button class="region-tab" data-region="hyderabad-realty" title="Hyderabad Real Estate Reports and Deals">🏙 Hyderabad Realty</button>
             <button class="region-tab" data-region="andhra-pradesh" title="Andhra Pradesh" aria-label="Andhra Pradesh">AP</button>
             <button class="region-tab" data-region="telangana" title="Telangana" aria-label="Telangana">TG</button>
-            <button class="region-tab" data-region="global-summit" title="Telangana Global Summit 2026">Global Summit</button>
             <button class="region-tab" data-region="personal-finance" title="Personal Finance" aria-label="Personal Finance">PF</button>
             <button class="region-tab" data-region="telugu-states" data-mobile-extra="true" title="AP + TG General News">AP + TG</button>
             <button class="region-tab" data-region="telugu-companies" data-mobile-extra="true" title="Listed Companies">Listed Cos.</button>
@@ -933,7 +931,7 @@ body.science-future-open #sectorSelect{display:none}
 (() => {
 'use strict';
 const SECTORS = ['All Sectors','Aviation & Airports','Automobiles & EV','Banking & Finance','Corporate & Results','Economy & Policy','Energy & Renewables','FMCG & Retail','Funding & Investments','GCCs','Healthcare & Hospitals','Infrastructure','IT & AI','Logistics & Shipping','Manufacturing','Markets & IPOs','Personal Finance','Pharma & Life Sciences','Real Estate','Startups','Telecom','Tourism & Hospitality','Other Business'];
-const REGION_NAMES = {'global-summit':'Telangana Global Summit 2026','hyderabad-realty':'Hyderabad Real Estate','all':'All News','all-business':'All Business News','india':'India Business News','world':'World Business News','india-general':'India General News','world-general':'World General News','hyderabad':'Hyderabad Business News','andhra-pradesh':'Andhra Pradesh General News','telangana':'Telangana General News','telugu-states':'AP + TG General News','telugu-companies':'Listed Companies','personal-finance':'Personal Finance','x-watch':'X Business Watch','avi-ivi':'అవీ ఇవీ · Beyond Business','science-future':'Science & Future','telugu-patrikalu':'తెలుగు పత్రికలు','english-magazines':'English Magazines','saved':'Saved Stories'};
+const REGION_NAMES = {'hyderabad-realty':'Hyderabad Real Estate','all':'All News','all-business':'All Business News','india':'India Business News','world':'World Business News','india-general':'India General News','world-general':'World General News','hyderabad':'Hyderabad Business News','andhra-pradesh':'Andhra Pradesh General News','telangana':'Telangana General News','telugu-states':'AP + TG General News','telugu-companies':'Listed Companies','personal-finance':'Personal Finance','x-watch':'X Business Watch','avi-ivi':'అవీ ఇవీ · Beyond Business','science-future':'Science & Future','telugu-patrikalu':'తెలుగు పత్రికలు','english-magazines':'English Magazines','saved':'Saved Stories'};
 const ICONS = {'Aviation & Airports':'✈','Automobiles & EV':'⚙','Banking & Finance':'₹','Corporate & Results':'▤','Economy & Policy':'◈','Energy & Renewables':'⚡','FMCG & Retail':'▦','Funding & Investments':'↗','GCCs':'◎','Healthcare & Hospitals':'✚','Infrastructure':'▥','IT & AI':'⌘','Logistics & Shipping':'⇄','Manufacturing':'⚒','Markets & IPOs':'↗','Personal Finance':'₹','Pharma & Life Sciences':'✚','Real Estate':'⌂','Startups':'✦','Telecom':'◉','Tourism & Hospitality':'✈','Other Business':'◈'};
 const KNOWN_PAYWALLS=['wsj.com','ft.com','bloomberg.com','nytimes.com','economist.com','livemint.com','thehindu.com','thehindubusinessline.com','economictimes.indiatimes.com','business-standard.com','theinformation.com','barrons.com'];
 const isKnownPaywall=domain=>KNOWN_PAYWALLS.some(d=>domain===d||domain.endsWith('.'+d));
@@ -1492,28 +1490,6 @@ function timeLabel(item){
  const kind=item.time_basis==='feed'?'Feed date':item.time_basis==='google_rss'?'Google News date':item.time_basis==='first_seen'?'First seen':'Indexed';
  return kind+' · '+formatIST(item.seen);
 }
-function isSummitStory(item){
- if(item.summit_event==='invest-telangana-global-summit-2026')return true;
- const title=String(item.title||'');
- return /(?:invest telangana global summit|telangana global summit|telangana rising (?:global )?summit|తెలంగాణ.{0,25}గ్లోబల్.?సమ్మిట్|ఇన్వెస్ట్ తెలంగాణ)/i.test(title);
-}
-function getVisible(){let list=state.region==='saved'?Object.values(state.saved):state.stories;return list.filter(item=>{
- const selectedDesk=state.region;
- if(selectedDesk==='all'){/* Everything indexed: no desk or region exclusions. */}
- else if(selectedDesk==='global-summit'){if(!isSummitStory(item))return false;}
- else if(selectedDesk==='all-business'){if(!['business','regional-business'].includes(item.desk))return false;}
- else if(selectedDesk==='avi-ivi'){if(!miscFiltered(item))return false;}
- else if(selectedDesk==='science-future'){if(!scienceFutureFiltered(item))return false;}
- else if(['telugu-states','andhra-pradesh','telangana'].includes(selectedDesk)){
-   // The three GENERAL NEWS desks take EVERY captured regional headline,
-   // regardless of topic or original desk; all other specialist tabs are unchanged.
-   const area=item.region;
-   if(!['andhra-pradesh','telangana','hyderabad','ap-tg'].includes(area))return false;
-   if(selectedDesk==='andhra-pradesh'&&!['andhra-pradesh','ap-tg'].includes(area))return false;
-   if(selectedDesk==='telangana'&&!['telangana','hyderabad','ap-tg'].includes(area))return false;
-   if(selectedDesk==='telugu-states'&&state.regionalState==='andhra-pradesh'&&!['andhra-pradesh','ap-tg'].includes(area))return false;
-   if(selectedDesk==='telugu-states'&&state.regionalState==='telangana'&&!['telangana','hyderabad','ap-tg'].includes(area))return false;
- }
  else if(selectedDesk==='india-general'){
    // General-news desk only. India Business, regional business and PF have
    // their own tabs; do not let their much larger indexes bury public news.
@@ -1541,7 +1517,7 @@ function getVisible(){let list=state.region==='saved'?Object.values(state.saved)
  else if(isPublisherDesk(selectedDesk)){
    if(item.desk!==selectedDesk)return false;
    if(selectedDesk==='english-magazines'&&state.publicationTopic!=='all'&&item.sector!==state.publicationTopic)return false;
- }else if(selectedDesk!=='saved'&&!['business','regional-business'].includes(item.desk))return false;if(state.region!=='all'&&state.region!=='saved'&&state.region!=='avi-ivi'&&state.region!=='science-future'&&!isPublisherDesk(state.region)){if(state.region==='hyderabad-realty'){if(!isHyderabadRealEstateStory(item))return false;}else if(state.region==='telugu-states'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telugu-companies'){if(!isListedCompanyStory(item))return false;}else if(state.region==='hyderabad'){if(!isHyderabadBusinessStory(item))return false;}else if(state.region==='personal-finance'){if(!isPersonalFinanceStory(item))return false;}else if(state.region==='global-summit'){if(!isSummitStory(item))return false;}else if(state.region==='all-business'){/* Business desk is multi-region. */}else if(state.region==='india-general'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg','india'].includes(item.region))return false;}else if(state.region==='world-general'){if(item.region!=='world')return false;}else if(state.region==='india'){if(!['hyderabad','telangana','andhra-pradesh','india'].includes(item.region))return false;}else if(state.region==='andhra-pradesh'){if(!['andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telangana'){if(!['telangana','hyderabad','ap-tg'].includes(item.region))return false;}else if(item.region!==state.region)return false}
+ }else if(selectedDesk!=='saved'&&!['business','regional-business'].includes(item.desk))return false;if(state.region!=='all'&&state.region!=='saved'&&state.region!=='avi-ivi'&&state.region!=='science-future'&&!isPublisherDesk(state.region)){if(state.region==='hyderabad-realty'){if(!isHyderabadRealEstateStory(item))return false;}else if(state.region==='telugu-states'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telugu-companies'){if(!isListedCompanyStory(item))return false;}else if(state.region==='hyderabad'){if(!isHyderabadBusinessStory(item))return false;}else if(state.region==='personal-finance'){if(!isPersonalFinanceStory(item))return false;}else if(state.region==='all-business'){/* Business desk is multi-region. */}else if(state.region==='india-general'){if(!['hyderabad','telangana','andhra-pradesh','ap-tg','india'].includes(item.region))return false;}else if(state.region==='world-general'){if(item.region!=='world')return false;}else if(state.region==='india'){if(!['hyderabad','telangana','andhra-pradesh','india'].includes(item.region))return false;}else if(state.region==='andhra-pradesh'){if(!['andhra-pradesh','ap-tg'].includes(item.region))return false;}else if(state.region==='telangana'){if(!['telangana','hyderabad','ap-tg'].includes(item.region))return false;}else if(item.region!==state.region)return false}
  if(state.sector!=='all'&&item.sector!==state.sector)return false;
  if(state.hours!=='all'&&(!dateKey(item.seen)||Date.now()-dateKey(item.seen)>Number(state.hours)*3600000))return false;
  if(!sourceMatches(item))return false;
