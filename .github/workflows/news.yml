@@ -1,5 +1,6 @@
 name: Refresh and publish MyBusinessNews
 on:
+# Scheduled news refresh: UTC minutes 17 and 47 each hour (IST minutes 47 and 17).
   workflow_dispatch:
   schedule:
     - cron: '17,47 * * * *'
