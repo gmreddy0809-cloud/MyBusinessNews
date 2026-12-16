@@ -57,7 +57,7 @@ def merge(current,candidate):
         by_url[item["url"]]=winner
     latest=candidate if dt(candidate.get("generated_at"))>=dt(current.get("generated_at")) else current
     result=dict(latest)
-    cutoff=datetime.now(timezone.utc)-timedelta(days=7)
+    cutoff=datetime.now(timezone.utc)-timedelta(days=2)
     regular=[item for item in by_url.values()
              if dt(item.get("seen"))>=cutoff]
     result["articles"]=sorted(regular,key=lambda item:dt(item.get("seen")),reverse=True)[:16000]
