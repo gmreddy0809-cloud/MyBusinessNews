@@ -707,7 +707,7 @@ body.science-future-open #sectorSelect{display:none}
             <div class="search-field"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg><input id="searchInput" type="search" placeholder="Hyderabad based, Dr Reddy, GCCs, aviation..." autocomplete="off" aria-label="Search news on site, press Enter for Google News"><kbd>↵</kbd></div><button class="search-internet" type="button" id="searchWebButton" title="Search the live web via Google News">🔎 Search Web ↗</button>
             <details class="advanced-filters" id="advancedFilters"><summary>⚙ Filters</summary><div class="advanced-filters-content">
             <select id="sectorSelect" aria-label="Filter by sector"><option value="all">All Sectors</option></select>
-            <select id="timeSelect" aria-label="Filter by time"><option value="all">Any Time</option><option value="24">Last 24 Hours</option><option value="48">Last 48 Hours</option><option value="168">Last 7 Days</option></select>
+            <select id="timeSelect" aria-label="Filter by time"><option value="all">Any Time</option><option value="24">Last 24 Hours</option><option value="48">Last 48 Hours</option></select>
             <select id="originSelect" aria-label="Filter news by source"><option value="all">All Sources</option><option value="official">Official NSE / BSE / RBI</option><option value="exchange">NSE / BSE Filings</option><option value="publisher">News Publications</option><option value="nse">NSE Only</option><option value="bse">BSE Only</option><option value="rbi">RBI Only</option></select><select id="sortSelect" aria-label="Sort news"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="source">By Source</option></select>
             </div></details>
           </div>
@@ -1456,7 +1456,7 @@ function restoreView(){
  const sec=q.get('sector');
  state.sector=SECTORS.includes(sec)?sec:'all';
  state.search=(q.get('q')||'').slice(0,160);
- state.hours=['all','24','48','168'].includes(q.get('hours'))?q.get('hours'):'all';
+ state.hours=['all','24','48'].includes(q.get('hours'))?q.get('hours'):'all';
  state.sort=['newest','oldest','source'].includes(q.get('sort'))?q.get('sort'):'newest';
  state.origin=['all','official','exchange','publisher','nse','bse','rbi'].includes(q.get('origin'))?q.get('origin'):'all';
  state.miscTopic=MISC_TOPICS.some(([id])=>id===q.get('topic'))?q.get('topic'):'all';
