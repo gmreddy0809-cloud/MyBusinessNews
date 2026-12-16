@@ -29,7 +29,7 @@ from publications import collect_publications, telugu_region
 from desk_coverage import from_telugu_publisher, pf_match
 
 DEST=Path(__file__).resolve().parents[1]/"data"/"news.json"
-ARCHIVE_DAYS=7
+ARCHIVE_DAYS=2
 AVI_START=datetime(2026,11,18,18,30,tzinfo=timezone.utc)
 MAX_ARTICLES=16000
 
