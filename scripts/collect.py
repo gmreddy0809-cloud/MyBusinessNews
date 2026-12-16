@@ -260,7 +260,7 @@ def main():
                 if not entry.get(key) and previous.get(key):
                     entry[key]=previous[key]
     # Retain only the most recent seven days across every desk.
-    cutoff=datetime.now(timezone.utc)-timedelta(days=7)
+    cutoff=datetime.now(timezone.utc)-timedelta(days=2)
     pf_from=cutoff
     avi_start=datetime(2026,11,18,18,30,tzinfo=timezone.utc)
     rows=[x for x in news.values()
