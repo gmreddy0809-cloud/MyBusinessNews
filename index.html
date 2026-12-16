@@ -1610,11 +1610,11 @@ function render(){document.body.classList.toggle('x-watch-open',state.region==='
    $('webSearchInfo').textContent='Personal finance coverage is growing. See live savings, tax, insurance and investment stories across financial dailies.';
  }
  const feedAge=state.checked?Date.now()-dateKey(state.checked):Infinity;
- $('feedStatus').textContent=state.isFetching?'Updating feed…':state.lastError?'Feed connection issue':!Number.isFinite(feedAge)?'Awaiting news index':feedAge>2*3600000?'Feed delayed · Last '+formatIST(state.checked):'Feed checked '+formatIST(state.checked);
+ $('feedStatus').textContent=state.isFetching?'Updating feed…':state.lastError?'Feed connection issue':!Number.isFinite(feedAge)?'Awaiting news index':feedAge>3600000?'Feed delayed · Last '+formatIST(state.checked):'Last update · '+formatIST(state.checked);
  if(state.sourceStatus&&state.sourceStatus.gdelt&&['rate_limited','cooldown','temporarily_unavailable'].includes(state.sourceStatus.gdelt.state)){
-   $('feedStatus').textContent=(state.isFetching?'Updating official feeds…':'Official feed checked · Global index limited');
+   if(!state.isFetching && !state.lastError && Number.isFinite(feedAge)) $('feedStatus').textContent+=' · Global index limited';
  }
- $('feedStatus').classList.toggle('stale',feedAge>2*3600000);
+ $('feedStatus').classList.toggle('stale',feedAge>3600000);
  }
 function mergeStories(rows){const cutoff=Date.now()-7*86400000;const byURL=new Map(state.stories.filter(x=>dateKey(x.seen)>=cutoff).map(x=>[x.url,x]));for(const raw of rows){const entry=normalise(raw);if(entry&&dateKey(entry.seen)>=cutoff){const old=byURL.get(entry.url);if(old){for(const key of ['title_te','snippet_te','summary'])if(!entry[key]&&old[key])entry[key]=old[key]}byURL.set(entry.url,entry)}}state.stories=Array.from(byURL.values()).sort((a,b)=>dateKey(b.seen)-dateKey(a.seen)).slice(0,18000)}
 function buildQuery(query){const params=new URLSearchParams({query,mode:'artlist',format:'json',sort:'datedesc',maxrecords:'100',timespan:'24h'});return `${GDELT_URL}?${params}`}
